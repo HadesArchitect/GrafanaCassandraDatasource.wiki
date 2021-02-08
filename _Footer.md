@@ -1,0 +1,1 @@
+To contact the developers, ask questions, or provide any feedback, please use [Github Discussions](https://github.com/HadesArchitect/GrafanaCassandraDatasource/discussions) or [DataStax Discord Server](https://discord.gg/FU2Cb4KTyp).
