@@ -1,1 +1,1 @@
-To contact the developers, ask questions, or provide any feedback, please use [Github Discussions](https://github.com/HadesArchitect/GrafanaCassandraDatasource/discussions) or [DataStax Discord Server](https://discord.gg/FU2Cb4KTyp).
+To contact the developers, ask questions, or provide any feedback, please use [![Discord Chat](https://img.shields.io/badge/discord-chat-green)](https://discord.gg/FU2Cb4KTyp) or [![Github discussions](https://img.shields.io/badge/github-discussions-green)](https://github.com/HadesArchitect/GrafanaCassandraDatasource/discussions) 
