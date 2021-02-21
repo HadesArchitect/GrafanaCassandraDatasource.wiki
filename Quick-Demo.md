@@ -7,28 +7,28 @@ If you want to try the datasource, please follow the easy steps of this quick de
 
 # Instructions
 
-1. Download the repository using `git clone` (simple archive download will work too)
+### 1. Download the repository using `git clone` (simple archive download will work too)
 
 ```
 git clone https://github.com/HadesArchitect/GrafanaCassandraDatasource.git 
 cd GrafanaCassandraDatasource
 ```
 
-2. Launch the project
+### 2. Launch the project
 
 ```
 docker-compose up -d
 ```
 
-3. Wait for Cassandra to start, it may take a bit
+### 3. Wait for Cassandra to start, it may take a bit
 
 Check the status with the command `docker-compose exec cassandra nodetool status | grep rack1`. As soon as the output looks like `UN  172.23.0.3 88.16 KiB ...` (UN means UP and NORMAL), you are good to go
 
-4. Load sample data
+### 4. Load sample data
 
 `docker-compose exec cassandra cqlsh -u cassandra -p cassandra -f ./test_data.cql`
 
-5. Add the datasource
+### 5. Add the datasource
 
 Open the link [http://localhost:3000/datasources/new](http://localhost:3000/datasources/new) and select the **Apache Cassandra** datasource. In the new window, specify following details: host is `cassandra:9042`, others empty.
 
@@ -36,11 +36,11 @@ Open the link [http://localhost:3000/datasources/new](http://localhost:3000/data
 
 Save and test!
 
-6. Add the panel
+### 6. Add the panel
 
 Follow the link [http://localhost:3000/dashboard/new](http://localhost:3000/dashboard/new) and push the `Add new panel` button.
 
-7. Add the first query using Query Configurator, the simplest way to query data
+### 7. Add the first query using Query Configurator, the simplest way to query data
 
 <img src="https://user-images.githubusercontent.com/1742301/108640284-0ead7880-7499-11eb-908d-cc40e4e49567.png" width=500 />
 
@@ -53,7 +53,7 @@ Follow the link [http://localhost:3000/dashboard/new](http://localhost:3000/dash
 
 <img src="https://user-images.githubusercontent.com/1742301/108640434-dc504b00-7499-11eb-9448-b8c69baee4f9.png" width=500 />
 
-7. Add the second query using Query Editor, the more powerful way to query data with direct access to CQL
+### 8. Add the second query using Query Editor, the more powerful way to query data with direct access to CQL
 
 First, press the `+ Query` button
 
