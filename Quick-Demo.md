@@ -32,7 +32,7 @@ Check the status with the command `docker-compose exec cassandra nodetool status
 
 ### 5. Add the datasource
 
-Open the link [http://localhost:3000/datasources/new](http://localhost:3000/datasources/new) and select the **Apache Cassandra** datasource. In the new window, specify following details: host is `cassandra:9042`, others empty.
+Open the link [http://localhost:3000/datasources/new](http://localhost:3000/datasources/new) in the new tab, login using user `admin` password `admin` and select the **Apache Cassandra** datasource. In the new window, specify following details: host is `cassandra:9042`, others empty.
 
 <img src="https://user-images.githubusercontent.com/1742301/108640067-fa1cb080-7497-11eb-8af1-562924bc72ad.png" width=500 />
 
