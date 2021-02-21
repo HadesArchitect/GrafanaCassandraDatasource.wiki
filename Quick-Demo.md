@@ -11,8 +11,10 @@ If you want to try the datasource, please follow the easy steps of this quick de
 
 ```
 git clone https://github.com/HadesArchitect/GrafanaCassandraDatasource.git 
-cd GrafanaCassandraDatasource
+cd GrafanaCassandraDatasource/demo
 ```
+
+**IMPORTANT** Switch to the `GrafanaCassandraDatasource/demo` folder as in the instruction above (notice `demo` subfolder)
 
 ### 2. Launch the project
 
@@ -72,3 +74,12 @@ SELECT id, CAST(value as double), created_at FROM test.test WHERE id IN (99051fe
 **That's it, you made it!**
 
 <img src="https://user-images.githubusercontent.com/1742301/108640607-048c7980-749b-11eb-8ddb-e42163b1a878.png" width=500 />
+
+### 9. Don't forget to clean up
+
+Remove the running containers as soon as you don't need them
+
+```
+docker-compose kill
+docker-compose down
+```
