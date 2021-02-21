@@ -71,4 +71,4 @@ SELECT id, CAST(value as double), created_at FROM test.test WHERE id IN (99051fe
 
 **That's it, you made it!**
 
-<img src="https://user-images.githubusercontent.com/1742301/108640607-048c7980-749b-11eb-8ddb-e42163b1a878.png" width=150 />
+<img src="https://user-images.githubusercontent.com/1742301/108640607-048c7980-749b-11eb-8ddb-e42163b1a878.png" width=500 />
