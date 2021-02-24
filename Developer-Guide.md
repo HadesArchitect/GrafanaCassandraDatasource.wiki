@@ -10,10 +10,21 @@ First, clone the project. It has to be built with docker **or** with locally ins
 
 #### Docker Way (Recommended)
 
-* `docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:12 npm install` - install frontend dependencies
-* `docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:12 node node_modules/webpack/bin/webpack.js` - build frontend
-* `docker run --rm -v ${PWD}:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp/backend golang go mod vendor` - install backend dependencies
-* `docker run --rm -v ${PWD}:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp golang go build -i -o ./dist/cassandra-plugin_linux_amd64 ./backend` - build backend (Linux version)
+1. Install frontend dependencies
+
+`docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:12 npm install`
+
+2. Build frontend
+
+`docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:12 node node_modules/webpack/bin/webpack.js`
+
+3. Install backend dependencies
+
+`docker run --rm -v ${PWD}:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp/backend golang:1-alpine go mod vendor`
+
+4. Build backend (Linux version)
+
+`docker run --rm -v ${PWD}:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp/backend golang:1-alpine go build -o ../dist/cassandra-plugin_linux_amd64 .`
 
 #### Locally
 
