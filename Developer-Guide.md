@@ -74,10 +74,14 @@ docker-compose exec cassandra cqlsh -u cassandra -p cassandra -f ./test_data.cql
 #### Docker Way (Recommended)
 
 Backend tests: `docker run --rm -v ${PWD}:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp/backend golang:1 go mod vendor && go test .`
-
+  
+Frontend tests: `docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:12 npm run unit-front`
+  
 #### Locally
 
 Backend tests: `go test ./backend`
+
+Frontend tests: `npm run unit-front`
 
 ### Making Changes
 
