@@ -14,7 +14,7 @@ Please use [discussions](https://github.com/HadesArchitect/GrafanaCassandraDatas
 
 ## Advanced Cases
 
-* [TLS Support](./TLS-Support)
+* [TLS Support](./TLS-Support) *WiP*
 
 ## Contributing to the DataSource
 
