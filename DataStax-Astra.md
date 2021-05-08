@@ -29,7 +29,7 @@ Hit `save and test button`, if you did everything right, you will have a green i
 
 <img src="https://user-images.githubusercontent.com/1742301/117550816-a0616680-b042-11eb-8b07-213915d42c52.png" width="300" />
 
-If you aren't lucky enough, check grafana logs for more details.
+If you aren't lucky enough, check grafana logs for more details. At this moment, you are good to go, datasource is operational and you can use Astra as it would be your local installation.
 
 ## Known issues:
 
