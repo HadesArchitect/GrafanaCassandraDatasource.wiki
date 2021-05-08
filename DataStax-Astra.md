@@ -1,3 +1,5 @@
+This document explains how to use the datasource to work with the data stored in DataStax Astra, a managed Cassandra as a Service DB.
+
 ## Prerequisites
 
 At first, you need to have an account at [astra.datastax.com](https://astra.datastax.com) and a database instance.
