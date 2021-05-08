@@ -14,7 +14,7 @@ Create a new application token at the [https://astra.datastax.com/settings/token
 
 ## 3. Create a new datasource in your Grafana, using the following details:
 
-* *Host*: specify the `host` value of the `config.json` file from the SecureConnectBundle (see p.1). It will look like `1234567890qwerty-eu-central-1.db.astra.datastax.com`
+* *Host*: specify the `host` and `cql_port` values of the `config.json` file from the SecureConnectBundle (see p.1). It should look like `1234567890qwerty-eu-central-1.db.astra.datastax.com:29402`
 * *User*: `client ID` of the API Token
 * *Password*: `client secret` of the API Token
 * *Certificate Path*: `/path/to/cert` (use `cert` file from SecureConnectBundle)
