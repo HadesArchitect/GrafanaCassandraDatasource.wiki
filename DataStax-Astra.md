@@ -21,3 +21,8 @@ Create a new application token at the [https://astra.datastax.com/settings/token
 * *Root Certificate Path*: `/path/to/key` (use `key` file from SecureConnectBundle)
 * *RootCA Certificate Path*: `/path/to/ca.crt` (use `ca.crt` file from SecureConnectBundle)
 
+## 4. Save and Test
+
+Hit `save and test button`, if you did everything right, you will have a green info notice "Database Connection OK"
+
+![image](https://user-images.githubusercontent.com/1742301/117550816-a0616680-b042-11eb-8b07-213915d42c52.png)
