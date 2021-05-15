@@ -10,17 +10,15 @@ Keep your data safe! We strongly recommend creating a dedicated user in Cassandr
 
 ### Installation
 
-Use the **grafana-cli** tool to install Apache Cassandra from the command line:
+Use the **grafana-cli** tool to install Apache Cassandra from the command line. The plugin will be installed into your grafana plugins directory; the default is /var/lib/grafana/plugins.
 
 ```
 grafana-cli plugins install hadesarchitect-cassandra-datasource
 ```
 
-The plugin will be installed into your grafana plugins directory; the default is /var/lib/grafana/plugins. 
-
 **Alternatively**, you can manually download the .zip file and unpack it into your grafana plugins directory.
 
-Download the plugin using [latest release](https://github.com/HadesArchitect/GrafanaCassandraDatasource/releases/latest), please download `cassandra-datasource-VERSION.zip` or `cassandra-datasource-VERSION.tar.gz` and uncompress a file into the Grafana plugins directory (`grafana/plugins`).
+Download the plugin using [latest release](https://github.com/HadesArchitect/GrafanaCassandraDatasource/releases/latest), please download and uncompress a zip file into the Grafana plugins directory (`grafana/plugins`).
 
 ### Configuration
 
