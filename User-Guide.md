@@ -10,15 +10,17 @@ Keep your data safe! We strongly recommend creating a dedicated user in Cassandr
 
 ### Installation
 
-1. Download the plugin using [latest release](https://github.com/HadesArchitect/GrafanaCassandraDatasource/releases/latest), please download `cassandra-datasource-VERSION.zip` or `cassandra-datasource-VERSION.tar.gz` and uncompress a file into the Grafana plugins directory (`grafana/plugins`).
-2. The plugin is yet unsigned by Grafana ([WiP #58](https://github.com/HadesArchitect/GrafanaCassandraDatasource/issues/58)) so it may require additional step to enable the plugin *if you are using Grafana 7.x*:
+Use the **grafana-cli** tool to install Apache Cassandra from the command line:
 
-    2.1. If you use a local version, enable plugin in `/etc/grafana/grafana.ini`
-    ```
-    [plugins]
-    allow_loading_unsigned_plugins = "hadesarchitect-cassandra-datasource"
-    ```
-    2.2 If you use dockerized Grafana, you need to set environment variable `GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=hadesarchitect-cassandra-datasource`.
+```
+grafana-cli plugins install hadesarchitect-cassandra-datasource
+```
+
+The plugin will be installed into your grafana plugins directory; the default is /var/lib/grafana/plugins. 
+
+**Alternatively**, you can manually download the .zip file and unpack it into your grafana plugins directory.
+
+Download the plugin using [latest release](https://github.com/HadesArchitect/GrafanaCassandraDatasource/releases/latest), please download `cassandra-datasource-VERSION.zip` or `cassandra-datasource-VERSION.tar.gz` and uncompress a file into the Grafana plugins directory (`grafana/plugins`).
 
 ### Configuration
 
