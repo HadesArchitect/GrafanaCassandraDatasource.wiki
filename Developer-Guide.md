@@ -18,15 +18,21 @@ docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:12 npm install
 
 2. Build frontend
 
-`docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:12 node node_modules/webpack/bin/webpack.js`
+```
+docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:12 node node_modules/webpack/bin/webpack.js
+```
 
 3. Install backend dependencies
 
-`docker run --rm -v ${PWD}:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp/backend golang:1-alpine go mod vendor`
+```
+docker run --rm -v ${PWD}:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp/backend golang:1-alpine go mod vendor
+```
 
 4. Build backend (Linux version)
 
-`docker run --rm -v ${PWD}:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp/backend golang:1-alpine go build -o ../dist/cassandra-plugin_linux_amd64 .`
+```
+docker run --rm -v ${PWD}:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp/backend golang:1-alpine go build -o ../dist/cassandra-plugin_linux_amd64 .
+```
 
 #### Locally
 
@@ -39,7 +45,9 @@ If you have `npm` and `golang` installed locally, you can do the build steps wit
 
 #### Run Grafana and Cassandra
 
-`docker-compose up -d`
+```
+docker-compose up -d
+```
 
 docker-compose includes two services:
 
@@ -75,15 +83,31 @@ docker-compose exec cassandra cqlsh -u cassandra -p cassandra -f ./test_data.cql
 
 #### Docker Way (Recommended)
 
-Backend tests: `docker run --rm -v ${PWD}:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp/backend golang:1 go mod vendor && go test .`
+Backend tests: 
+
+```
+docker run --rm -v ${PWD}:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp/backend golang:1 go mod vendor && go test .
+```
   
-Frontend tests: `docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:12 npm run unit-front`
+Frontend tests: 
+
+```
+docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:12 npm run unit-front
+```
   
 #### Locally
 
-Backend tests: `go test ./backend`
+Backend tests: 
 
-Frontend tests: `npm run unit-front`
+```
+go test ./backend
+```
+
+Frontend tests: 
+
+```
+npm run unit-front
+```
 
 ### Making Changes
 
