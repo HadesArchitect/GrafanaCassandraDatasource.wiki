@@ -12,7 +12,9 @@ First, clone the project. It has to be built with docker **or** with locally ins
 
 1. Install frontend dependencies
 
-`docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:12 npm install`
+```
+docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:12 npm install
+```
 
 2. Build frontend
 
