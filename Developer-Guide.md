@@ -86,7 +86,7 @@ docker-compose exec cassandra cqlsh -u cassandra -p cassandra -f ./test_data.cql
 Backend tests: 
 
 ```
-docker run --rm -v ${PWD}:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp/backend golang:1 go mod vendor && go test .
+docker run --rm -v ${PWD}:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp/backend golang:1 bash -c "go mod vendor && go test ."
 ```
   
 Frontend tests: 
