@@ -122,5 +122,5 @@ Run `webpack` with `--watch` option to enable watching:
 
 With any changes done to backend, the binary file should be recompiled and *grafana* should be restarted:
 
-* `docker run --rm -v ${PWD}:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp golang go build -i -o ./dist/cassandra-plugin_linux_amd64 ./backend`
+* `docker run --rm -v ${PWD}:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp/backend golang:1-alpine go build -o ../dist/cassandra-plugin_linux_amd64 .`
 * `docker-compose restart grafana`
