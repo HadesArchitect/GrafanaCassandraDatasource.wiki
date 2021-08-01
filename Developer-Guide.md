@@ -16,10 +16,20 @@ First, clone the project. It has to be built with docker **or** with locally ins
 docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:12 npm install
 ```
 
+Windows (cmd):
+```
+docker run --rm -v %cd%:/opt/gcds -w /opt/gcds node:12 npm install
+```
+
 2. Build frontend
 
 ```
 docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:12 node node_modules/webpack/bin/webpack.js
+```
+
+windows (cmd):
+```
+docker run --rm -v %cd%:/opt/gcds -w /opt/gcds node:12 node node_modules/webpack/bin/webpack.js
 ```
 
 3. Install backend dependencies
@@ -28,11 +38,22 @@ docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:12 node node_modules/webpa
 docker run --rm -v ${PWD}:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp/backend golang:1-alpine go mod vendor
 ```
 
+windows (cmd):
+```
+docker run --rm -v %cd%:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp/backend golang:1-alpine go mod vendor
+```
+
 4. Build backend (Linux version)
 
 ```
 docker run --rm -v ${PWD}:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp/backend golang:1-alpine go build -o ../dist/cassandra-plugin_linux_amd64 .
 ```
+
+windows (cmd):
+```
+docker run --rm -v %cd%:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp/backend golang:1-alpine go build -o ../dist/cassandra-plugin_linux_amd64 .
+```
+
 
 #### Locally
 
@@ -77,6 +98,12 @@ To read the logs, use `docker-compose logs -f grafana`.
 
 ```
 docker-compose exec cassandra cqlsh -u cassandra -p cassandra -f ./test_data.cql
+```
+
+Windows (cmd):
+
+```
+docker-compose exec cassandra cqlsh -u cassandra -p cassandra -f test_data.cql
 ```
 
 ### Testing
