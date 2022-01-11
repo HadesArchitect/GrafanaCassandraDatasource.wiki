@@ -13,23 +13,23 @@ First, clone the project. It has to be built with docker **or** with locally ins
 1. **Install frontend dependencies**
 
 ```
-docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:12 npm install
+docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:14 npm install
 ```
 
 Windows (cmd):
 ```
-docker run --rm -v %cd%:/opt/gcds -w /opt/gcds node:12 npm install
+docker run --rm -v %cd%:/opt/gcds -w /opt/gcds node:14 npm install
 ```
 
 2. **Build frontend**
 
 ```
-docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:12 node node_modules/webpack/bin/webpack.js
+docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:14 node node_modules/webpack/bin/webpack.js
 ```
 
 windows (cmd):
 ```
-docker run --rm -v %cd%:/opt/gcds -w /opt/gcds node:12 node node_modules/webpack/bin/webpack.js
+docker run --rm -v %cd%:/opt/gcds -w /opt/gcds node:14 node node_modules/webpack/bin/webpack.js
 ```
 
 3. **Install backend dependencies**
@@ -119,7 +119,7 @@ docker run --rm -v ${PWD}:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp
 Frontend tests: 
 
 ```
-docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:12 npm run unit-front
+docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:14 npm run unit-front
 ```
   
 #### Locally
