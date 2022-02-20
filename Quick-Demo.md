@@ -26,11 +26,7 @@ docker-compose up -d
 
 Check the status with the command `docker-compose exec cassandra nodetool status | grep rack1`. As soon as the output looks like `UN  172.23.0.3 88.16 KiB ...` (UN means UP and NORMAL), you are good to go
 
-### 4. Load sample data
-
-`docker-compose exec cassandra cqlsh -u cassandra -p cassandra -f ./test_data.cql`
-
-### 5. Add the datasource
+### 4. Add the datasource
 
 Open the link [http://localhost:3000/datasources/new](http://localhost:3000/datasources/new) in the new tab, login using user `admin` password `admin` and select the **Apache Cassandra** datasource. In the new window, specify following details: host is `cassandra:9042`, others empty.
 
@@ -38,7 +34,7 @@ Open the link [http://localhost:3000/datasources/new](http://localhost:3000/data
 
 Save and test!
 
-### 6. Add the panel
+### 5. Add the panel
 
 Follow the link [http://localhost:3000/dashboard/new](http://localhost:3000/dashboard/new) and push the `Add new panel` button.
 
@@ -48,9 +44,9 @@ Follow the link [http://localhost:3000/dashboard/new](http://localhost:3000/dash
 
 * Keyspace `test`
 * Table `test`
-* Time Column `created_at`
-* Value Column `value`
-* ID Column `id`
+* Time Column `registered_at`
+* Value Column `temperature`
+* ID Column `sensor_id`
 * ID Value `99051fe9-6a9c-46c2-b949-38ef78858dd0`
 
 <img src="https://user-images.githubusercontent.com/1742301/108640434-dc504b00-7499-11eb-9448-b8c69baee4f9.png" width=500 />
@@ -68,7 +64,7 @@ Then, switch the new query to the query editor mode pushing the `toggle text edi
 In the `Raq CQL` field, specify the query:
 
 ```
-SELECT id, CAST(value as double), created_at FROM test.test WHERE id IN (99051fe9-6a9c-46c2-b949-38ef78858dd1) AND created_at > $__timeFrom and created_at < $__timeTo
+SELECT sensor_id, CAST(temperature as double), registered_at FROM test.test WHERE id IN (99051fe9-6a9c-46c2-b949-38ef78858dd0, 99051fe9-6a9c-46c2-b949-38ef78858dd1) AND created_at > $__timeFrom and created_at < $__timeTo
 ```
 
 **That's it, you made it!**
