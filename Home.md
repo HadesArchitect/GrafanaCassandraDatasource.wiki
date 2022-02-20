@@ -10,11 +10,7 @@ Please use [discussions](https://github.com/HadesArchitect/GrafanaCassandraDatas
 ## Connection Guides
 
 * [Datastax Astra](./DataStax-Astra)
-* [AWS Keyspaces](./AWS-Keyspaces) *WiP*
-
-## Advanced Cases
-
-* [TLS Support](./TLS-Support) *WiP*
+* [AWS Keyspaces](./AWS-Keyspaces)
 
 ## Contributing to the DataSource
 
