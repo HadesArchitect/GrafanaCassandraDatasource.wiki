@@ -28,12 +28,6 @@ Download the plugin using [latest release](https://github.com/HadesArchitect/Gra
 
 <img src="https://user-images.githubusercontent.com/1742301/103153542-8a3cc300-4791-11eb-9479-4a2e3ec94463.png" width="500">
 
-### Sample Data [Optional]
-
-You can set up the datasource to work with your own data. In this example, we use sample data to explain how it works. To use it, you have to load the [test_data.cql](https://github.com/HadesArchitect/GrafanaCassandraDatasource/blob/master/test_data.cql) This sample uses keyspace `test` and table `test`. If you have to change them, adjust the following instructions accordingly.
-
-To use the data, load it to your Cassandra `cassandra cqlsh -u USER -p PASSWORD -f ./test_data.cql`
-
 ### Panel Setup
 
 First, to visualize the data, you have to create a panel. Choose or create a dashboard and create a panel. In the panel setup, choose the correct datasource from the previous steps.
@@ -88,10 +82,8 @@ Query Editor is a more powerful way to query data. To enable query editor, press
 
 Query Editor unlocks all possibilities of CQL including Used-Defined Functions, aggregations, etc. 
 
-Example using [test_data.cql](https://github.com/HadesArchitect/GrafanaCassandraDatasource/blob/master/test_data.cql):
-
 ```
-SELECT id, CAST(value as double), created_at FROM test.test WHERE id IN (99051fe9-6a9c-46c2-b949-38ef78858dd1, 99051fe9-6a9c-46c2-b949-38ef78858dd0) AND created_at > $__timeFrom and created_at < $__timeTo
+SELECT sensor_id, CAST(temperature as double), registered_at FROM test.test WHERE id IN (99051fe9-6a9c-46c2-b949-38ef78858dd1, 99051fe9-6a9c-46c2-b949-38ef78858dd0) AND created_at > $__timeFrom and created_at < $__timeTo
 ```
 
 1. Follow the order of the SELECT expressions, **it's important!** 
