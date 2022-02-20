@@ -1,6 +1,6 @@
 ## Development
 
-This part of the documentation relates only to the *development of the plugin* and is not required if you only intended to use it.
+This part of the documentation relates only to **the development of the plugin** and is not required if you only intended to use it.
 
 The frontend part is implemented using *Typescript*, *Yarn* and *React*. The backend is written on *Golang* and based on [Hashicorp Plugin System](https://github.com/hashicorp/go-plugin). The plugin development uses docker actively and it's recommended to have at least a basic understanding of docker and docker-compose, although all steps can be done without docker.
 
