@@ -1,8 +1,8 @@
 ## Development
 
-*This part of the documentation relates only to development of the plugin and not required if you only intended to use it.*
+This part of the documentation relates only to the *development of the plugin* and is not required if you only intended to use it.
 
-The frontend part is implemented using *Typescript*, *WebPack*, *ESLint* and *NPM*. The backend is written on *Golang* and based on [Hashicorp Plugin System](https://github.com/hashicorp/go-plugin). The plugin development uses docker actively and it's recommended to have at least basic understanding of docker and docker-compose, although all steps can be done without docker.
+The frontend part is implemented using *Typescript*, *Yarn* and *React*. The backend is written on *Golang* and based on [Hashicorp Plugin System](https://github.com/hashicorp/go-plugin). The plugin development uses docker actively and it's recommended to have at least a basic understanding of docker and docker-compose, although all steps can be done without docker.
 
 ### Installation and Build
 
@@ -10,26 +10,18 @@ First, clone the project. It has to be built with docker **or** with locally ins
 
 #### Docker Way (Recommended)
 
+All steps below are given for OSX and Linux systems, see [Building for Windows](https://github.com/HadesArchitect/GrafanaCassandraDatasource/wiki/Building-for-Windows) page for Windows OS.
+
 1. **Install frontend dependencies**
 
 ```
-docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:14 npm install
-```
-
-Windows (cmd):
-```
-docker run --rm -v %cd%:/opt/gcds -w /opt/gcds node:14 npm install
+docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:16-alpine yarn install
 ```
 
 2. **Build frontend**
 
 ```
-docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:14 node node_modules/webpack/bin/webpack.js
-```
-
-windows (cmd):
-```
-docker run --rm -v %cd%:/opt/gcds -w /opt/gcds node:14 node node_modules/webpack/bin/webpack.js
+docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:16-alpine yarn build
 ```
 
 3. **Install backend dependencies**
@@ -38,31 +30,23 @@ docker run --rm -v %cd%:/opt/gcds -w /opt/gcds node:14 node node_modules/webpack
 docker run --rm -v ${PWD}:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp/backend golang:1-alpine go mod vendor
 ```
 
-windows (cmd):
-```
-docker run --rm -v %cd%:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp/backend golang:1-alpine go mod vendor
-```
-
 4. **Build backend**
 
 ```
 docker run --rm -v ${PWD}:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp/backend golang:1-alpine go build -o ../dist/cassandra-plugin_linux_amd64 .
 ```
 
-windows (cmd):
-```
-docker run --rm -v %cd%:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp/backend golang:1-alpine go build -o ../dist/cassandra-plugin_linux_amd64 .
-```
-
-
 #### Locally
 
-If you have `npm` and `golang` installed locally, you can do the build steps without docker:
+If you have `yarn` and `golang` installed locally, you can do the build steps without docker:
 
-* `npm install`
-* `webpack`
-* `cd backend && go mod vendor`
-* `go build -i -o ./dist/cassandra-plugin_linux_amd64 ./backend`
+```
+yarn install
+yarn build
+cd backend
+go mod vendor
+go build -i -o ./dist/cassandra-plugin_linux_amd64 ./backend
+```
 
 #### Run Grafana and Cassandra
 
@@ -70,10 +54,11 @@ If you have `npm` and `golang` installed locally, you can do the build steps wit
 docker-compose up -d
 ```
 
-docker-compose includes two services:
+docker-compose includes three services:
 
 - *Grafana* by itself, the plugin is mounted as a volume to `/var/lib/grafana/plugins/cassandra`. Verbose logging is enabled. Grafana is available at http://localhost:3000, user `admin`, password `admin`
 - *Apache Cassandra*, host `cassandra:9042`, user `cassandra`, password `cassandra`. `cqlsh` is available via `docker-compose exec cassandra cqlsh -u cassandra -p cassandra`.
+- *Sample Data* - a little script that loads sample data for development purposes.
 
 After the startup, the datasource should be available in the list of datasources. Also, following lines should appear in grafana logs:
 
@@ -94,18 +79,6 @@ msg="using plugin" logger=plugins plugin-id=hadesarchitect-cassandra-datasource 
 
 To read the logs, use `docker-compose logs -f grafana`.
 
-### Load Sample Data
-
-```
-docker-compose exec cassandra cqlsh -u cassandra -p cassandra -f ./test_data.cql
-```
-
-Windows (cmd):
-
-```
-docker-compose exec cassandra cqlsh -u cassandra -p cassandra -f test_data.cql
-```
-
 ### Testing
 
 #### Docker Way (Recommended)
@@ -113,32 +86,20 @@ docker-compose exec cassandra cqlsh -u cassandra -p cassandra -f test_data.cql
 Backend tests: 
 
 ```
-docker run --rm -v ${PWD}:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp/backend golang:1 bash -c "go mod vendor && go test ."
-```
-  
-Frontend tests: 
-
-```
-docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:14 npm run unit-front
+docker run --rm -v ${PWD}:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp/backend golang:1-alpine go test -v -vet=off .
 ```
   
 #### Locally
-
-Backend tests: 
 
 ```
 go test ./backend
 ```
 
-Frontend tests: 
-
-```
-npm run unit-front
-```
-
 ### Making Changes
 
 #### Frontend
+
+[OUTDATED] This part of the documentation is not updated yet
 
 Run `webpack` with `--watch` option to enable watching:
 
