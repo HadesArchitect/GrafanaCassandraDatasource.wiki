@@ -70,11 +70,10 @@ Query Editor is a more complex but also more powerful way to work with your data
 
 **That's it, you made it!**
 
-<img src="https://user-images.githubusercontent.com/1742301/108640607-048c7980-749b-11eb-8ddb-e42163b1a878.png" width=500 />
 
-**Don't forget to clean up**
+# Don't forget to clean u!
 
-Remove the running containers as soon as you don't need them
+Remove the running containers as soon as you don't need them.
 
 ```
 docker-compose kill
@@ -84,3 +83,6 @@ docker-compose down
 # Got questions? 
 
 Contact us using [Discord](https://discord.gg/FU2Cb4KTyp) (channel *#grafana-cassandra-datasource*) or [Github Discussions](https://github.com/HadesArchitect/GrafanaCassandraDatasource/discussions)!
+
+-------
+Sincerely yours, the datasource lead maintainer [Aleks Volochnev](https://dtsx.io/aleks)
