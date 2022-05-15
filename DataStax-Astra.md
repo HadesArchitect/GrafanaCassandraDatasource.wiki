@@ -16,12 +16,12 @@ Create a new application token at the [https://astra.datastax.com/settings/token
 
 ### 3. Create a new datasource in your Grafana, using the following details:
 
-* *Host*: specify the `host` and `cql_port` values of the `config.json` file from the SecureConnectBundle (see p.1). It should look like `1234567890qwerty-eu-central-1.db.astra.datastax.com:29402`
-* *User*: `client ID` of the API Token
-* *Password*: `client secret` of the API Token
-* *Certificate Path*: `/path/to/cert` (use `cert` file from SecureConnectBundle)
-* *Root Certificate Path*: `/path/to/key` (use `key` file from SecureConnectBundle)
-* *RootCA Certificate Path*: `/path/to/ca.crt` (use `ca.crt` file from SecureConnectBundle)
+* **Host** specify the `host` and `cql_port` values of the `config.json` file from the SecureConnectBundle (see p.1). It should look like `1234567890qwerty-eu-central-1.db.astra.datastax.com:29402` **IMPORTANT** Notice, it has to be the `cql_port` value, not just `port` (common mistake)
+* **User** `client ID` of the API Token
+* **Password** `client secret` of the API Token
+* **Certificate Path** `/path/to/cert` (use `cert` file from SecureConnectBundle)
+* **Root Certificate Path** `/path/to/key` (use `key` file from SecureConnectBundle)
+* **RootCA Certificate Path** `/path/to/ca.crt` (use `ca.crt` file from SecureConnectBundle)
 
 ### 4. Save and Test
 
@@ -35,4 +35,4 @@ If you aren't lucky enough, check grafana logs for more details. At this moment,
 
 ### Unavailable TLS files
 
-if you have an error message like `[ERROR] cassandra-backend-datasource: Unable create tls config, open /cert: permission denied`, it means that Grafana cannot open TLS certificate files. Set the proper permission f.e. using `chown` command.
+if you have an error message like `[ERROR] cassandra-backend-datasource: Unable create tls config, open /cert: permission denied`, it means that Grafana cannot open TLS certificate files. Set the proper permission f.e. using `chown` command. If you copied the files using `docker cp` command, they'll be copied by a root user and grafana will have no access to them.
