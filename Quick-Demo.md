@@ -71,7 +71,7 @@ Query Editor is a more complex but also more powerful way to work with your data
 **That's it, you made it!**
 
 
-# Don't forget to clean u!
+# Don't forget to clean up!
 
 Remove the running containers as soon as you don't need them.
 
