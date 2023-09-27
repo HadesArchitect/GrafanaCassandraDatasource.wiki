@@ -38,7 +38,7 @@ As soon as the output looks like `UN  172.23.0.3 88.16 KiB ...` (UN means UP and
 
 ### 4. Login to Grafana
 
-Open `http://localhost:3000` in your browser. You are done! Feel free to play with the setup!
+Open `http://localhost:3000/dashboards` in your browser. Choose the `Cassandra Datasource Demo` dashboard. You are done! Feel free to play with the setup!
 
 <img width="661" alt="image" src="https://user-images.githubusercontent.com/1742301/161745038-9221c48a-ed09-49c9-b7a6-eee73fa2a9ac.png">
 
