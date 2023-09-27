@@ -2,7 +2,7 @@ If you want to try the data source in action, please follow the easy steps of th
 
 * Apache Cassandra 4.0
 * [Sample Data](https://github.com/HadesArchitect/GrafanaCassandraDatasource/blob/main/demo/sample_data.sh) (a simple bash script generating sample "temperature" data from some "sensors")
-* Grafana 7.5 with preinstalled Cassandra Datasource 
+* Grafana 10 with preinstalled Cassandra Datasource 
 
 # Prerequisites
 
@@ -38,13 +38,7 @@ As soon as the output looks like `UN  172.23.0.3 88.16 KiB ...` (UN means UP and
 
 ### 4. Login to Grafana
 
-Open `http://localhost:3000` in your browser and enter login `admin`, password `admin`.
-
-<img width="484" alt="image" src="https://user-images.githubusercontent.com/1742301/161744700-d14848b7-2db3-4318-b208-cd2d78f47776.png">
-
-Skip `Change Password` prompt.
-
-You are done! Feel free to play with the setup!
+Open `http://localhost:3000` in your browser. You are done! Feel free to play with the setup!
 
 <img width="661" alt="image" src="https://user-images.githubusercontent.com/1742301/161745038-9221c48a-ed09-49c9-b7a6-eee73fa2a9ac.png">
 
