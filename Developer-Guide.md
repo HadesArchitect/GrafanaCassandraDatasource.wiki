@@ -15,13 +15,13 @@ All steps below are given for OSX and Linux systems, see [Building for Windows](
 1. **Install frontend dependencies**
 
 ```
-docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:16-alpine yarn install
+docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:20-alpine yarn install
 ```
 
 2. **Build frontend**
 
 ```
-docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:16-alpine yarn build
+docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:20-alpine yarn build
 ```
 
 3. **Install backend dependencies**
@@ -86,7 +86,7 @@ To read the logs, use `docker-compose logs -f grafana`.
 Backend tests: 
 
 ```
-docker run --rm -v ${PWD}:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp/backend golang:1-alpine go test -v -vet=off .
+docker run --rm -v ${PWD}:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp/backend golang:1-alpine go test -v -vet=off ./...
 ```
   
 #### Locally
