@@ -92,7 +92,8 @@ docker run --rm -v ${PWD}:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp
 #### Locally
 
 ```
-go test ./backend
+cd backend
+go test ./...
 ```
 
 ### Making Changes
