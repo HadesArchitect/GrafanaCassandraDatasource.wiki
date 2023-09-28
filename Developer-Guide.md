@@ -44,8 +44,8 @@ If you have `yarn` and `golang` installed locally, you can do the build steps wi
 yarn install
 yarn build
 cd backend
-go mod vendor
-go build -i -o ./dist/cassandra-plugin_linux_amd64 ./backend
+go mod download
+go build -o ../dist/cassandra-plugin_linux_amd64 .
 ```
 
 #### Run Grafana and Cassandra
