@@ -45,7 +45,7 @@ yarn install
 yarn build
 cd backend
 go mod download
-go build -o ../dist/cassandra-plugin_linux_amd64 .
+go build -o ../dist/cassandra-plugin_$(go env -json | jq -r '"\(.GOOS)_\(.GOARCH)"') .
 ```
 
 #### Run Grafana and Cassandra
