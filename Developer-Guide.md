@@ -12,6 +12,8 @@ First, clone the project. It has to be built with docker **or** with locally ins
 
 All steps below are given for OSX and Linux systems, see [Building for Windows](https://github.com/HadesArchitect/GrafanaCassandraDatasource/wiki/Building-for-Windows) page for Windows OS.
 
+**NOTICE** By default, the Makefile uses Linux and AMD64 architecture. You can specify different OS and architecture by passing the proper environment variables to the makefile, such as `make OS=darwin ARCH=arm64 build`. Supported OS: linux, windows, darwin. Supported architectures: amd64, arm64.
+
 1. **Install dependencies**
 
 ```
