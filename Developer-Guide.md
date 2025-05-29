@@ -86,6 +86,16 @@ cd backend
 go test ./...
 ```
 
+### Changing Grafana version
+
+To change the grafana version, modify the `docker-compose.yaml` file in the root folder.
+
+```
+services:
+  grafana:
+    image: grafana/grafana:12.0.1
+```
+
 ### Making Changes
 
 #### Frontend
