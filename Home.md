@@ -6,7 +6,8 @@ Please use [discussions](https://github.com/HadesArchitect/GrafanaCassandraDatas
 
 * [Quick Demo](./Quick-Demo) *(recommended for the first time-users)*
 * [User Guide](./User-Guide)
-* [Using Variables](./Variables)
+* [Variables](./Variables)
+* [Aliases](./Aliases)
 
 ## Connection Guides
 
