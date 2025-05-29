@@ -12,28 +12,16 @@ First, clone the project. It has to be built with docker **or** with locally ins
 
 All steps below are given for OSX and Linux systems, see [Building for Windows](https://github.com/HadesArchitect/GrafanaCassandraDatasource/wiki/Building-for-Windows) page for Windows OS.
 
-1. **Install frontend dependencies**
+1. **Install dependencies**
 
 ```
-docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:20-alpine yarn install
+make install
 ```
 
-2. **Build frontend**
+2. **Build**
 
 ```
-docker run --rm -v ${PWD}:/opt/gcds -w /opt/gcds node:20-alpine yarn build
-```
-
-3. **Install backend dependencies**
-
-```
-docker run --rm -v ${PWD}:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp/backend golang:1-alpine go mod vendor
-```
-
-4. **Build backend**
-
-```
-docker run --rm -v ${PWD}:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp/backend golang:1-alpine go build -o ../dist/cassandra-plugin_linux_amd64 .
+make build
 ```
 
 #### Locally
