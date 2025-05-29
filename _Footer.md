@@ -1,1 +1,1 @@
-To contact the developers, ask questions, or provide any feedback, please use [Discord Chat](https://discord.gg/FU2Cb4KTyp) or [Github discussions](https://github.com/HadesArchitect/GrafanaCassandraDatasource/discussions).
+To contact the developers, ask questions, or provide any feedback, please use [Github discussions](https://github.com/HadesArchitect/GrafanaCassandraDatasource/discussions).
