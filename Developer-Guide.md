@@ -113,3 +113,12 @@ With any changes done to backend, the binary file should be recompiled and *graf
 
 * `docker run --rm -v ${PWD}:/go/src/github.com/ha/gcp -w /go/src/github.com/ha/gcp/backend golang:1-alpine go build -buildvcs=false -o ../dist/cassandra-plugin_linux_amd64 .`
 * `docker-compose restart grafana`
+
+## Release Management
+
+This project uses [Changesets](https://github.com/changesets/changesets) for version management and changelog generation. See [CHANGESETS.md](CHANGESETS.md) for detailed instructions.
+
+Quick commands:
+- `yarn changeset` - Create a new changeset
+- `yarn changeset:version` - Update versions and generate changelog
+- `yarn changeset:status` - Check pending changesets
