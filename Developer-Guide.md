@@ -1,10 +1,8 @@
 ## Development
 
-**OUTDATED** Please note, backend build has been replaced with `mage` as in [the docs](https://grafana.com/developers/plugin-tools/#build-the-backend). Check [GitHub actions](https://github.com/HadesArchitect/GrafanaCassandraDatasource/blob/main/.github/workflows/ci.yml) for more info.
+> ⚠️ **OUTDATED** Please note, backend build has been replaced with `mage` as in [the docs](https://grafana.com/developers/plugin-tools/#build-the-backend). Check [GitHub actions](https://github.com/HadesArchitect/GrafanaCassandraDatasource/blob/main/.github/workflows/ci.yml) for more info.
 
-This part of the documentation relates only to **the development of the plugin** and is not required if you only intended to use it.
-
-The frontend part is implemented using *Typescript*, *Yarn* and *React*. The backend is written on *Golang* and based on [Hashicorp Plugin System](https://github.com/hashicorp/go-plugin). The plugin development uses docker actively and it's recommended to have at least a basic understanding of docker and docker-compose, although all steps can be done without docker.
+This part of the documentation relates only to **the development of the plugin** and is not required if you only intended to use it. The frontend part is implemented using *Typescript*, *Yarn* and *React*. The backend is written on *Golang* and based on [Hashicorp Plugin System](https://github.com/hashicorp/go-plugin). The plugin development uses docker actively and it's recommended to have at least a basic understanding of docker and docker-compose, although all steps can be done without docker.
 
 ### Installation and Build
 
